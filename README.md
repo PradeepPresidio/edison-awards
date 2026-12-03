@@ -46,3 +46,14 @@ node _build/build.mjs
 - **Site search** — `⌘K` / `Ctrl K` / `/` opens a palette over `assets/data/search.json` (pages, all editions incl. full write-ups, videos). Videos play in place.
 - **Accessibility** — axe-core (WCAG 2 A/AA + best practice): 0 violations. Focus is trapped in and restored from every overlay; reduced-motion is respected; skip link; `aria-current` in navigation.
 - **SEO** — canonical URLs, Open Graph, JSON-LD (Organization, BreadcrumbList, Event), `sitemap.xml`, `robots.txt`, `site.webmanifest`. Update `SITE` in `_build/build.mjs` if the domain changes.
+
+## Hosting (GitHub Pages)
+Live preview: https://pradeeppresidio.github.io/edison-awards/ — served from the `main` branch root.
+
+To publish a change:
+```sh
+BASE_PATH=/edison-awards/ NOINDEX=1 node _build/build.mjs   # preview build (hidden from search engines)
+git add -A && git commit -m "Update site" && git push       # Pages redeploys in ~1 minute
+```
+When moving to the real domain, build with plain `node _build/build.mjs` (indexable, base `/`)
+and add the domain under the repo's Settings → Pages → Custom domain.
