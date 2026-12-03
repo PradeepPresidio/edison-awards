@@ -1403,5 +1403,993 @@
    ],
    "list": []
   }
- }
+ },
+ "ballot": [
+  {
+   "category": "People's Hero of the Year",
+   "nominees": [
+    {
+     "name": "Rajinikanth - Coolie",
+     "img": "assets/media/voting/untitled-3.jpg"
+    },
+    {
+     "name": "Ajith kumar – Vidamuyarchi & GBU",
+     "img": "assets/media/voting/ajith.jpg"
+    },
+    {
+     "name": "Suriya - Retro",
+     "img": "assets/media/voting/surya.jpg"
+    },
+    {
+     "name": "Vikram - Veera Dheera Sooran",
+     "img": "assets/media/voting/vikram.jpg"
+    },
+    {
+     "name": "Dhanush - Idly Kadai & Kubera",
+     "img": "assets/media/voting/dhanush.jpg"
+    },
+    {
+     "name": "Vijay Sethupathi - Thalaivan Thalaivi",
+     "img": "assets/media/voting/vijay-sethupathi-thalaivan-thalaivi.jpg"
+    },
+    {
+     "name": "Pradeep Ranganathan – Dragon & Dude",
+     "img": "assets/media/voting/pradeep-ranganathan-dragon-dude.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "people-s-hero-of-the-year"
+  },
+  {
+   "category": "Best Actor",
+   "nominees": [
+    {
+     "name": "Sasikumar - Tourist Family",
+     "img": "assets/media/voting/sasikumar.jpg"
+    },
+    {
+     "name": "Dulquer Salman - Kaantha",
+     "img": "assets/media/voting/dulquer-salman-kaantha.jpg"
+    },
+    {
+     "name": "Pradeep Ranganathan - Dragon, Dude",
+     "img": "assets/media/voting/pradeep-ranganathan-dragon.jpg"
+    },
+    {
+     "name": "Manikandan - Kudumbasthan",
+     "img": "assets/media/voting/manikandan-kudumbasthan.jpg"
+    },
+    {
+     "name": "Dhruv Vikram - Bison",
+     "img": "assets/media/voting/dhruv-vikram-bison.jpg"
+    },
+    {
+     "name": "Vikram Prabhu - Sirai",
+     "img": "assets/media/voting/vikram-prabhu-sirai.jpg"
+    },
+    {
+     "name": "Dhanush - Idly kadai & Kubera",
+     "img": "assets/media/voting/d.jpg"
+    },
+    {
+     "name": "Siddharth - 3BHK",
+     "img": "assets/media/voting/sidd.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-actor"
+  },
+  {
+   "category": "Best Actress",
+   "nominees": [
+    {
+     "name": "Nithya Menon - Kadhalikka Neramillai, Idly Kadai, Thalaivan Thalaivi",
+     "img": "assets/media/voting/nithya-menpon.jpg"
+    },
+    {
+     "name": "Nimisha Sajayan - DNA",
+     "img": "assets/media/voting/nimisha.jpg"
+    },
+    {
+     "name": "Geetha Kailasam - Angammal",
+     "img": "assets/media/voting/geetha.jpg"
+    },
+    {
+     "name": "Dhushara Vijayan - Veera Dheera Sooran",
+     "img": "assets/media/voting/dusara.jpg"
+    },
+    {
+     "name": "Rukmini Vasanth - Madharasi",
+     "img": "assets/media/voting/rukmini-vasanth-kanthara-chapter-1-madharasi.jpg"
+    },
+    {
+     "name": "Mamitha Baiju - Dude",
+     "img": "assets/media/voting/mamitha.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-actress"
+  },
+  {
+   "category": "Best Entertainer of the Year",
+   "nominees": [
+    {
+     "name": "Siva - Paranthu Po",
+     "img": "assets/media/voting/siva.jpg"
+    },
+    {
+     "name": "Rio Raj - Aan Paavam Pollathathu",
+     "img": "assets/media/voting/rio.jpg"
+    },
+    {
+     "name": "Vishal - Madha Gaja Raja",
+     "img": "assets/media/voting/vishal.jpg"
+    },
+    {
+     "name": "Vaibhav - Perusu",
+     "img": "assets/media/voting/vaibhav.jpg"
+    },
+    {
+     "name": "Soori - Maaman",
+     "img": "assets/media/voting/soori.jpg"
+    },
+    {
+     "name": "Sundar C - Gangers",
+     "img": "assets/media/voting/sundar-c.jpg"
+    },
+    {
+     "name": "Santhanam - DD's Next Level",
+     "img": "assets/media/voting/santa.jpg"
+    },
+    {
+     "name": "Kavin - Kiss",
+     "img": "assets/media/voting/kavin.jpg"
+    },
+    {
+     "name": "Munishkanth - Middle Class",
+     "img": "assets/media/voting/munishkanth.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-entertainer-of-the-year"
+  },
+  {
+   "category": "Favourite Actress",
+   "nominees": [
+    {
+     "name": "Preethi Asrani - Kiss",
+     "img": "assets/media/voting/preethi.jpg"
+    },
+    {
+     "name": "Anupama Parameswaran - Dragon & Bison",
+     "img": "assets/media/voting/anupama.jpg"
+    },
+    {
+     "name": "Bhagyashri Borse - Kaantha",
+     "img": "assets/media/voting/bose.jpg"
+    },
+    {
+     "name": "Simran Rishi Bagga - Tourist Family",
+     "img": "assets/media/voting/simran.jpg"
+    },
+    {
+     "name": "Trisha Krishnan - Good Bad Ugly",
+     "img": "assets/media/voting/trish.jpg"
+    },
+    {
+     "name": "Regena Cassandrra - Vidamuyarchi",
+     "img": "assets/media/voting/regina.jpg"
+    },
+    {
+     "name": "Anikha Surendran - NEEK",
+     "img": "assets/media/voting/aniha.jpg"
+    },
+    {
+     "name": "Pooja Hegde - Retro",
+     "img": "assets/media/voting/pooja.jpg"
+    },
+    {
+     "name": "Aishwarya Lekshmi - Maaman",
+     "img": "assets/media/voting/aish.jpg"
+    },
+    {
+     "name": "Keerthy Suresh - Revolver Rita",
+     "img": "assets/media/voting/rita.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "favourite-actress"
+  },
+  {
+   "category": "Best Film",
+   "nominees": [
+    {
+     "name": "Dragon",
+     "img": "assets/media/voting/dragon.jpg"
+    },
+    {
+     "name": "Bison",
+     "img": "assets/media/voting/bison.jpg"
+    },
+    {
+     "name": "Eleven",
+     "img": "assets/media/voting/11.jpg"
+    },
+    {
+     "name": "Housemates",
+     "img": "assets/media/voting/housemates.jpg"
+    },
+    {
+     "name": "Paranthu Po",
+     "img": "assets/media/voting/parandhu-poo.jpg"
+    },
+    {
+     "name": "Madras Matinee",
+     "img": "assets/media/voting/madras-matinee.jpg"
+    },
+    {
+     "name": "Bad Girl",
+     "img": "assets/media/voting/bad-girl.jpg"
+    },
+    {
+     "name": "Vidamuyarchi",
+     "img": "assets/media/voting/vida-muyarchi.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-film"
+  },
+  {
+   "category": "Best Director",
+   "nominees": [
+    {
+     "name": "Mari Selvaraj - Bison",
+     "img": "assets/media/voting/mari.jpg"
+    },
+    {
+     "name": "Lokesh Kanagaraj - Coolie",
+     "img": "assets/media/voting/loki.jpg"
+    },
+    {
+     "name": "Aswath Marimuthu - Dragon",
+     "img": "assets/media/voting/ashwath.jpg"
+    },
+    {
+     "name": "Ram - Parandhu Po",
+     "img": "assets/media/voting/ram.jpg"
+    },
+    {
+     "name": "Adhik Ravichandran - Good Bad Ugly",
+     "img": "assets/media/voting/aadhik.jpg"
+    },
+    {
+     "name": "A. R. Murugadoss - Madharasi",
+     "img": "assets/media/voting/ar.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-director"
+  },
+  {
+   "category": "Best Music Director",
+   "nominees": [
+    {
+     "name": "Anirudh Ravichander - Coolie",
+     "img": "assets/media/voting/2-anirudh.jpg"
+    },
+    {
+     "name": "Santhosh Narayanan - Retro, Thalaivan Thalaivi",
+     "img": "assets/media/voting/3-santhosh-narayanan.jpg"
+    },
+    {
+     "name": "GV Prakash - Idly Kadai, Veera Dheera Sooran",
+     "img": "assets/media/voting/6-g-v-prakash.jpg"
+    },
+    {
+     "name": "Sean Roldan - Tourist Family",
+     "img": "assets/media/voting/xxx.jpg"
+    },
+    {
+     "name": "Sai Abhyankar - Dude",
+     "img": "assets/media/voting/sai.jpg"
+    },
+    {
+     "name": "Bison - Nivas k Prasanna",
+     "img": "assets/media/voting/nivash.jpg"
+    },
+    {
+     "name": "Vaisagh - Kudumbasthan",
+     "img": "assets/media/voting/vaisagh-kudumbasthan.jpg"
+    },
+    {
+     "name": "Leon James - Dragon",
+     "img": "assets/media/voting/leon-james-dragon.jpg"
+    },
+    {
+     "name": "Justin Prabhakaran - Sirai",
+     "img": "assets/media/voting/justin.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-music-director"
+  },
+  {
+   "category": "Best BGM Score",
+   "nominees": [
+    {
+     "name": "Anirudh - Vidamuyarchi & Coolie",
+     "img": "assets/media/voting/1-anirudhravichander.jpg"
+    },
+    {
+     "name": "Santhosh Narayanan - Retro",
+     "img": "assets/media/voting/2-santhosh-narayanan.jpg"
+    },
+    {
+     "name": "Yuvan Shankar Raja - Maareesan",
+     "img": "assets/media/voting/4-yuvan-shankar-raja.jpg"
+    },
+    {
+     "name": "Jakes Bejoy - Kaantha",
+     "img": "assets/media/voting/bijoy.jpg"
+    },
+    {
+     "name": "Sai Abhyankar - Dude",
+     "img": "assets/media/voting/sai-abhyu.jpg"
+    },
+    {
+     "name": "GV Prakash - Veera Dheera Sooran",
+     "img": "assets/media/voting/gv.jpg"
+    },
+    {
+     "name": "Bison - Nivas k Prasanna",
+     "img": "assets/media/voting/nivash.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-bgm-score"
+  },
+  {
+   "category": "Best Playback Singer Female",
+   "nominees": [
+    {
+     "name": "Jonita Gandhi - Yedi",
+     "img": "assets/media/voting/jonita.jpg"
+    },
+    {
+     "name": "Sanjana Kalmanje - Vazhithunaiye",
+     "img": "assets/media/voting/sanjana-kalmanje.jpg"
+    },
+    {
+     "name": "Sublahshini - Golden Sparrow, Pottala Muttaye",
+     "img": "assets/media/voting/sublahshini.jpg"
+    },
+    {
+     "name": "Chinmayi Sripada - Neelothi",
+     "img": "assets/media/voting/chinmayi.jpg"
+    },
+    {
+     "name": "Shakthisree Gopalan - Jinguchaa",
+     "img": "assets/media/voting/shakthisree-gopalan.jpg"
+    },
+    {
+     "name": "Saindhavi - Veera Padaiyaanda Veera",
+     "img": "assets/media/voting/saindhavi.jpg"
+    }
+   ],
+   "page": 1,
+   "id": "best-playback-singer-female"
+  },
+  {
+   "category": "Best Playback Singer Male",
+   "nominees": [
+    {
+     "name": "Santhosh Narayanan - Kanimaa, Pottala Muttaye",
+     "img": "assets/media/voting/sana.jpg"
+    },
+    {
+     "name": "Anthony Daasan - Yen Paattan Saami Varum",
+     "img": "assets/media/voting/anthony-daasan.jpg"
+    },
+    {
+     "name": "Raju Murugan - Ethana Saami",
+     "img": "assets/media/voting/pushpavanam-kuppusamy.jpg"
+    },
+    {
+     "name": "Sai Abhyankkar‬​ - Oorum Blood",
+     "img": "assets/media/voting/sai-abhiyankarr.jpg"
+    },
+    {
+     "name": "Ravi G - Thangapoovey",
+     "img": "assets/media/voting/ravi-g.jpg"
+    },
+    {
+     "name": "Sid Sriram - Vazhithunaiye",
+     "img": "assets/media/voting/sid-sriram.jpg"
+    },
+    {
+     "name": "Paal Dabba - O Maara",
+     "img": "assets/media/voting/paal-dabba.jpg"
+    },
+    {
+     "name": "Sooraj Santhosh - Neelothi",
+     "img": "assets/media/voting/sooraj-santhosh.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-playback-singer-male"
+  },
+  {
+   "category": "Best Lyricist",
+   "nominees": [
+    {
+     "name": "Vivek - Kanimaa - The One & Thangapoovey",
+     "img": "assets/media/voting/vivek.jpg"
+    },
+    {
+     "name": "Siva Ananth - Muththa Mazhai",
+     "img": "assets/media/voting/siva-ananth.jpg"
+    },
+    {
+     "name": "Vignesh Shivan - Vazhithunaiye",
+     "img": "assets/media/voting/vignesh-shivan.jpg"
+    },
+    {
+     "name": "Paal Dabba - O Maara, Oorum Blood",
+     "img": "assets/media/voting/paal-dabbasin.jpg"
+    },
+    {
+     "name": "Sarathi - Neelothi",
+     "img": "assets/media/voting/sarathi.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-lyricist"
+  },
+  {
+   "category": "Best Supporting Role Female",
+   "nominees": [
+    {
+     "name": "Yogalakshmi - Tourist Family",
+     "img": "assets/media/voting/yogalakshmi-tourist-family.jpg"
+    },
+    {
+     "name": "Ramya Ranganathan - NEEK",
+     "img": "assets/media/voting/ramya-ranganathan-neek.jpg"
+    },
+    {
+     "name": "Saranya Ravichandran - Bad Girl",
+     "img": "assets/media/voting/saranya-ravichandran.jpg"
+    },
+    {
+     "name": "Aishwarya Sharma - Dude",
+     "img": "assets/media/voting/aishwarya-sharma.jpg"
+    },
+    {
+     "name": "Yashika Aannand - DD Next Level",
+     "img": "assets/media/voting/yashika-aannand.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-supporting-role-female"
+  },
+  {
+   "category": "Best Supporting Role Male",
+   "nominees": [
+    {
+     "name": "Harshath Khan - Dragon",
+     "img": "assets/media/voting/harshath-khan-dragon.jpg"
+    },
+    {
+     "name": "Dravid Selvam - Dude",
+     "img": "assets/media/voting/dravid-selvam-dude.jpg"
+    },
+    {
+     "name": "Mithun Jai Sankar - Tourist Family",
+     "img": "assets/media/voting/mithun-jai-sankar-tourist-family.jpg"
+    },
+    {
+     "name": "Mathew Thomas - NEEK",
+     "img": "assets/media/voting/mathew-thomas-neek.jpg"
+    },
+    {
+     "name": "Hridhu Haroon - Dude",
+     "img": "assets/media/voting/hridhu-haroon-dude.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-supporting-role-male"
+  },
+  {
+   "category": "Best Character Role Male",
+   "nominees": [
+    {
+     "name": "Sarath Kumar - Dude",
+     "img": "assets/media/voting/sarath-kumar.jpg"
+    },
+    {
+     "name": "Pasupathy - Bison",
+     "img": "assets/media/voting/pasupathy-bison.jpg"
+    },
+    {
+     "name": "Kanna Ravi - Coolie",
+     "img": "assets/media/voting/kanna-ravi-coolie.jpg"
+    },
+    {
+     "name": "George Maryan - Dragon",
+     "img": "assets/media/voting/george-maryan-dragon.jpg"
+    },
+    {
+     "name": "Arav - Vidamuyarchi",
+     "img": "assets/media/voting/arav-vidamuyarchi.jpg"
+    },
+    {
+     "name": "Sunil Reddy - Perusu",
+     "img": "assets/media/voting/sunil-reddy-perusu.jpg"
+    },
+    {
+     "name": "Suraj Venjaramoodu - Veera Dheera Sooran",
+     "img": "assets/media/voting/suraj-venjaramoodu-veera-dheera-sooran.jpg"
+    },
+    {
+     "name": "Joju George - Retro",
+     "img": "assets/media/voting/joju-george-retro.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-character-role-male"
+  },
+  {
+   "category": "Best Character Role Female",
+   "nominees": [
+    {
+     "name": "Swasika - Maaman",
+     "img": "assets/media/voting/swasika-maaman.jpg"
+    },
+    {
+     "name": "Rachita Ram - Coolie",
+     "img": "assets/media/voting/rachita-ram-coolie.jpg"
+    },
+    {
+     "name": "Rajisha Vijayan - Bison",
+     "img": "assets/media/voting/rajisha-vijayan-bison.jpg"
+    },
+    {
+     "name": "Grace Antony - Paranthu Po",
+     "img": "assets/media/voting/grace-antony.jpg"
+    },
+    {
+     "name": "Priya Prakash Varrier - Good Bad Ugly",
+     "img": "assets/media/voting/priya-prakash-varrier.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-character-role-female"
+  },
+  {
+   "category": "Best Screenplay",
+   "nominees": [
+    {
+     "name": "Ashwath Marimuthu - Dragon",
+     "img": "assets/media/voting/ashwath-marimuthu-dragon.jpg"
+    },
+    {
+     "name": "S. U. Arun Kumar - Veera Dheera Sooran",
+     "img": "assets/media/voting/s-u-arun-kumar.jpg"
+    },
+    {
+     "name": "Leo John Paul - Maargan",
+     "img": "assets/media/voting/leo-john-paul.jpg"
+    },
+    {
+     "name": "Nelson Venkatesan - DNA",
+     "img": "assets/media/voting/nelson-venkatesan.jpg"
+    },
+    {
+     "name": "Suresh Rajakumari - Sirai",
+     "img": "assets/media/voting/suresh-rajakumari.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-screenplay"
+  },
+  {
+   "category": "Best Editor",
+   "nominees": [
+    {
+     "name": "Barath Vikraman - Tourist Family & Dude",
+     "img": "assets/media/voting/barath-vikraman.jpg"
+    },
+    {
+     "name": "Pradeep E. Ragav - Dragon",
+     "img": "assets/media/voting/pradeep-e-ragav.jpg"
+    },
+    {
+     "name": "Sakthi Thiru - Bison",
+     "img": "assets/media/voting/sakthi-thiru.jpg"
+    },
+    {
+     "name": "Kannan Balu - Kudumbasthan",
+     "img": "assets/media/voting/kannan-balu.jpg"
+    },
+    {
+     "name": "Vijay Velukutty - Good Bad Ugly",
+     "img": "assets/media/voting/vijay-velukutty.jpg"
+    },
+    {
+     "name": "Philomin Raj - Sirai",
+     "img": "assets/media/voting/philomin-raj-sirai.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-editor"
+  },
+  {
+   "category": "Best Story",
+   "nominees": [
+    {
+     "name": "Yamakaathaghi",
+     "img": "assets/media/voting/yamakaathaghi.jpg"
+    },
+    {
+     "name": "3BHK",
+     "img": "assets/media/voting/3bhk.jpg"
+    },
+    {
+     "name": "Tourist Family",
+     "img": "assets/media/voting/tourist.jpg"
+    },
+    {
+     "name": "DNA",
+     "img": "assets/media/voting/dna.jpg"
+    },
+    {
+     "name": "Kudumbasthan",
+     "img": "assets/media/voting/kudumbustan.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-story"
+  },
+  {
+   "category": "Best Debut Actress",
+   "nominees": [
+    {
+     "name": "Sanvee Meghna - Kudumbasthan",
+     "img": "assets/media/voting/sanvee-meghna-kudumbasthan.jpg"
+    },
+    {
+     "name": "Kayadu Lohar - Dragon",
+     "img": "assets/media/voting/kayadu-lohar-dragon.jpg"
+    },
+    {
+     "name": "Anjali - Bad Girl",
+     "img": "assets/media/voting/anjali-bad-girl.jpg"
+    },
+    {
+     "name": "Anishma Anilkumar - Sirai",
+     "img": "assets/media/voting/anishma-anilkumar-sirai.jpg"
+    },
+    {
+     "name": "Kushitha Kallapu - IPL",
+     "img": "assets/media/voting/kushitha-kallapu-ipl.jpg"
+    }
+   ],
+   "page": 2,
+   "id": "best-debut-actress"
+  },
+  {
+   "category": "Best Debut Actor",
+   "nominees": [
+    {
+     "name": "LK Akshay Kumar - Sirai",
+     "img": "assets/media/voting/lk-akshay-kumar-sirai.jpg"
+    },
+    {
+     "name": "Pavish Narayan - NEEK",
+     "img": "assets/media/voting/pavish-narayan-neek.jpg"
+    },
+    {
+     "name": "Hari Bhaskar - Mr. Housekeeping",
+     "img": "assets/media/voting/hari-bhaskar-mr-housekeeping.jpg"
+    },
+    {
+     "name": "Rudra - Oho Enthan Baby",
+     "img": "assets/media/voting/rudra.jpg"
+    },
+    {
+     "name": "Surya Sethupathi - Phoenix",
+     "img": "assets/media/voting/surya-sethupathi-phoenix.jpg"
+    },
+    {
+     "name": "Bala - Gandhi Kannadi",
+     "img": "assets/media/voting/bala-gandhi-kannadi.jpg"
+    },
+    {
+     "name": "Shane Nigam - Madraskaaran",
+     "img": "assets/media/voting/shane-nigam-madraskaaran.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-debut-actor"
+  },
+  {
+   "category": "Best Comedian",
+   "nominees": [
+    {
+     "name": "Redin Kingsley - Good Bad Ugly",
+     "img": "assets/media/voting/redin-kingsley-good-bad-ugly.jpg"
+    },
+    {
+     "name": "Santhanam - Madha Gaja Raja",
+     "img": "assets/media/voting/santhanam-madha-gaja-raja.jpg"
+    },
+    {
+     "name": "Soori - Badava",
+     "img": "assets/media/voting/soori-badava.jpg"
+    },
+    {
+     "name": "Vadivelu - Gangers",
+     "img": "assets/media/voting/vadivelu-gangers.jpg"
+    },
+    {
+     "name": "Yogi Babu - Ace",
+     "img": "assets/media/voting/yogi-babu-ace.jpg"
+    },
+    {
+     "name": "VJ Siddhu - Dragon",
+     "img": "assets/media/voting/vj-siddhu.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-comedian"
+  },
+  {
+   "category": "Best Antagonist",
+   "nominees": [
+    {
+     "name": "S J Suryah - Veera Theera Sooran",
+     "img": "assets/media/voting/s-j-suryah-veera-theera-sooran.jpg"
+    },
+    {
+     "name": "Selvaraghavan - Aaryan",
+     "img": "assets/media/voting/selvaragavan-sir.jpg"
+    },
+    {
+     "name": "Guru Somasundaram - Kudumbasthan",
+     "img": "assets/media/voting/guru-somasundaram-kudumbasthan.jpg"
+    },
+    {
+     "name": "Vidyut Jammwal - Madharaasi",
+     "img": "assets/media/voting/vidyut-jammwal-madharaasi.jpg"
+    },
+    {
+     "name": "Vidhu - Retro",
+     "img": "assets/media/voting/vidhu-retro.jpg"
+    },
+    {
+     "name": "Soubin Shahir - Coolie",
+     "img": "assets/media/voting/soubin-shahir-coolie.jpg"
+    },
+    {
+     "name": "Arjun Das - Good Bad Ugly",
+     "img": "assets/media/voting/arjun-das-good-bad-ugly.jpg"
+    },
+    {
+     "name": "Silambarasan TR - Thug Life",
+     "img": "assets/media/voting/silambarasan-tr-thug-life.jpg"
+    },
+    {
+     "name": "Arjun - Vidamuyarchi",
+     "img": "assets/media/voting/arjun-vidamuyarchi.jpg"
+    },
+    {
+     "name": "Andrea Jeremiah - Mask",
+     "img": "assets/media/voting/andrea-jeremiah-mask.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-antagonist"
+  },
+  {
+   "category": "Best Child Artist",
+   "nominees": [
+    {
+     "name": "Kamalesh - Tourist Family",
+     "img": "assets/media/voting/kamalesh-tourist-family.jpg"
+    },
+    {
+     "name": "Mithul Ryan - Paranthu Po",
+     "img": "assets/media/voting/mithul-ryan-paranthu-po.jpg"
+    },
+    {
+     "name": "Prageeth Sivan - Maaman",
+     "img": "assets/media/voting/prageeth-sivan-maaman.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-child-artist"
+  },
+  {
+   "category": "Best Stunt Direction",
+   "nominees": [
+    {
+     "name": "Kevin Kumar - Madharasi",
+     "img": "assets/media/voting/kevin-kumar-madharasi.jpg"
+    },
+    {
+     "name": "Anbariv - Thug Life",
+     "img": "assets/media/voting/anbariv-thug-life.jpg"
+    },
+    {
+     "name": "Kecha Khamphakdee - Retro",
+     "img": "assets/media/voting/kecha-khamphakdee.jpg"
+    },
+    {
+     "name": "Anal Arasu - Phoenix",
+     "img": "assets/media/voting/anal-arasu.jpg"
+    },
+    {
+     "name": "Stunt Silva - Diesel",
+     "img": "assets/media/voting/screenshot-2026-05-01-at-9-30-15-am.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-stunt-direction"
+  },
+  {
+   "category": "Best Social Media Entertainer",
+   "nominees": [
+    {
+     "name": "Auto Kaaran",
+     "img": "assets/media/voting/auto.jpg"
+    },
+    {
+     "name": "VJ Siddhu Vlogs",
+     "img": "assets/media/voting/vj-siddhu.jpg"
+    },
+    {
+     "name": "Parithabangal - Gopi & Sudhakar",
+     "img": "assets/media/voting/parithangal.jpg"
+    },
+    {
+     "name": "Rajkumar Vlogs",
+     "img": "assets/media/voting/rajkumar.jpg"
+    },
+    {
+     "name": "Sathish & Deepa",
+     "img": "assets/media/voting/sathish-deepa.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-social-media-entertainer"
+  },
+  {
+   "category": "Best Dance Choreographer",
+   "nominees": [
+    {
+     "name": "Sherif.M - Kanimaa, Kannadi Poove",
+     "img": "assets/media/voting/sherif-m-kanimaa-kannadi-poove.jpg"
+    },
+    {
+     "name": "Anusha Viswanathan - Oorum Blood",
+     "img": "assets/media/voting/anusha-viswanathan-oorum-blood.jpg"
+    },
+    {
+     "name": "Baba Bhaskar - Pottala Muttaye",
+     "img": "assets/media/voting/baba-bhaskar-pottala-muttaye.jpg"
+    },
+    {
+     "name": "Kruti Mahesh - Jinguchaa",
+     "img": "assets/media/voting/kruti-mahesh-jinguchaa.jpg"
+    },
+    {
+     "name": "Sandy - Monica",
+     "img": "assets/media/voting/sandy.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-dance-choreographer"
+  },
+  {
+   "category": "Best DOP",
+   "nominees": [
+    {
+     "name": "Ravi K. Chandran - Thug Life",
+     "img": "assets/media/voting/ravi-k-chandran-thug-life.jpg"
+    },
+    {
+     "name": "Shreyaas Krishna - Retro",
+     "img": "assets/media/voting/shreyaas-krishna-retro.jpg"
+    },
+    {
+     "name": "Ezhil Arasu - Bison",
+     "img": "assets/media/voting/ezhil-arasu-bison.jpg"
+    },
+    {
+     "name": "Sujith N. Subramaniam - Kudumbasthan",
+     "img": "assets/media/voting/sujith-n-subramaniam.jpg"
+    },
+    {
+     "name": "Om Prakash - Vidamuyarchi",
+     "img": "assets/media/voting/om-prakash.jpg"
+    },
+    {
+     "name": "Niketh Bommi - Dragon & Dude",
+     "img": "assets/media/voting/niketh-bommi.jpg"
+    },
+    {
+     "name": "Pratheep Kaliraja - Thandakaaranyam",
+     "img": "assets/media/voting/pratheep-kaliraja.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-dop"
+  },
+  {
+   "category": "Best Publicity Designer",
+   "nominees": [
+    {
+     "name": "Gopi Prasanna - Coolie",
+     "img": "assets/media/voting/gopi-prasanna-coolie.jpg"
+    },
+    {
+     "name": "Kablian Chellaiaah - Kubera, Bison",
+     "img": "assets/media/voting/kablian-chellaiaah-kubera-bison.jpg"
+    },
+    {
+     "name": "Tuney John - Retro",
+     "img": "assets/media/voting/tuney-john-retro.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-publicity-designer"
+  },
+  {
+   "category": "Best Debut Director",
+   "nominees": [
+    {
+     "name": "Abhishan Jeevinth - Tourist Family",
+     "img": "assets/media/voting/abhishan-jeevinth.jpg"
+    },
+    {
+     "name": "Keerthiswaran - Dude",
+     "img": "assets/media/voting/keerthiswaran.jpg"
+    },
+    {
+     "name": "Sathish Krishnan - Kiss",
+     "img": "assets/media/voting/sathish-krishnan.jpg"
+    },
+    {
+     "name": "Vikarnan Ashok - Mask",
+     "img": "assets/media/voting/vikarnan-ashok.jpg"
+    },
+    {
+     "name": "Suresh Rajakumari - Sirai",
+     "img": "assets/media/voting/suresh-rajakumari.jpg"
+    },
+    {
+     "name": "Varsha Barath - Bad Girl",
+     "img": "assets/media/voting/varsha-barath.jpg"
+    },
+    {
+     "name": "Rajeshwar Kaliswamy - kudumbasthan",
+     "img": "assets/media/voting/rajeshwar-kaliswamy.jpg"
+    },
+    {
+     "name": "Sarang Thiagu - Aaromaley",
+     "img": "assets/media/voting/sarang-thiagu.jpg"
+    },
+    {
+     "name": "Leo John Paul - Margan",
+     "img": "assets/media/voting/leo-john-paul.jpg"
+    },
+    {
+     "name": "Joshua Sethuraman - Gentle women",
+     "img": "assets/media/voting/joshua-sethuraman.jpg"
+    }
+   ],
+   "page": 3,
+   "id": "best-debut-director"
+  }
+ ]
 }

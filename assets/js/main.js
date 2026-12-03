@@ -414,7 +414,7 @@
       const on = n === idx;
       t.classList.toggle("is-current", on);
       t.setAttribute("aria-selected", String(on));
-      if (on) t.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      if (on) lbStrip.scrollTo({ left: t.offsetLeft - lbStrip.clientWidth / 2 + t.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
     });
     preload(group[idx + 1]); preload(group[idx - 1]);
   };
@@ -604,8 +604,228 @@
       return;
     }
     if (!vm.hidden) { if (e.key === "Escape") closeVideo(); else trap(vm, e); return; }
-    if (e.key === "Escape") { setMenu(false); closeSubs(); }
+    if (e.key === "Escape" && !document.querySelector(".ballot-review.is-open")) { setMenu(false); closeSubs(); }
   });
+
+
+  /* ---------- Ballot (voting page): local-only demo voting ---------- */
+  const ballotEl = $("[data-ballot]");
+  if (ballotEl) {
+    const KEY = "ea-ballot-18";
+    const form = $("#ballotForm");
+    const total = +ballotEl.dataset.total;
+    const cats = $$(".ballot-cat", form);
+    const review = $("#ballotReview");
+    const arcs = $$("[data-ballot-arc]");
+    const ARC = 2 * Math.PI * 52;
+    arcs.forEach((a) => (a.style.strokeDasharray = ARC));
+    let picks = {};
+    try { picks = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { picks = {}; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch { /* private mode */ } };
+
+    // restore saved picks
+    Object.entries(picks).forEach(([cat, val]) => {
+      const input = $$(`input[name="${CSS.escape(cat)}"]`, form).find((i) => i.value === val);
+      if (input) input.checked = true; else delete picks[cat];
+    });
+
+    const update = () => {
+      const n = Object.keys(picks).length;
+      $$("[data-ballot-count]").forEach((el) => (el.textContent = n));
+      $$("[data-ballot-fill]").forEach((el) => (el.style.transform = `scaleX(${n / total})`));
+      arcs.forEach((a) => (a.style.strokeDashoffset = ARC * (1 - n / total)));
+      cats.forEach((c) => {
+        const done = !!picks[c.dataset.cat];
+        c.classList.toggle("is-done", done);
+        const link = $(`[data-cat-link="${c.dataset.cat}"]`);
+        if (link) link.classList.toggle("is-done", done);
+      });
+      $("[data-ballot-bar]").classList.toggle("is-complete", n === total);
+    };
+    form.addEventListener("change", (e) => {
+      if (e.target.type !== "radio") return;
+      picks[e.target.name] = e.target.value;
+      save(); update();
+      const card = e.target.closest(".nominee");
+      card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+      const n = Object.keys(picks).length;
+      if (n === total) toast("All categories voted — review & submit when ready");
+    });
+    update();
+
+    // highlight the category in view
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        $$("[data-cat-link]").forEach((l) => l.classList.toggle("is-current", l.dataset.catLink === en.target.dataset.cat));
+        const cur = $(`[data-cat-link="${en.target.dataset.cat}"]`);
+        if (cur && isMobileNav()) {
+          // scroll only the chip bar horizontally; scrollIntoView would also move the page
+          const bar = cur.closest(".ballot-nav__inner");
+          bar.scrollTo({ left: cur.offsetLeft - bar.clientWidth / 2 + cur.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    cats.forEach((c) => navObs.observe(c));
+
+    // show the sticky bar only while the ballot is on screen
+    const bar = $("[data-ballot-bar]");
+    new IntersectionObserver(([en]) => bar.classList.toggle("is-on", en.isIntersecting), { rootMargin: "0px 0px -30% 0px" }).observe(ballotEl);
+
+    // nominee search
+    const search = $("[data-ballot-search]");
+    const empty = $("[data-ballot-empty]");
+    const runSearch = () => {
+      const q = search.value.trim().toLowerCase();
+      let any = 0;
+      cats.forEach((c) => {
+        let shown = 0;
+        $$(".nominee", c).forEach((nm) => {
+          const ok = !q || nm.dataset.searchText.includes(q) || c.querySelector(".ballot-cat__name").textContent.toLowerCase().includes(q);
+          nm.classList.toggle("is-hidden", !ok);
+          if (ok) shown++;
+        });
+        c.classList.toggle("is-hidden", shown === 0);
+        any += shown;
+      });
+      empty.hidden = any > 0;
+    };
+    let st; search.addEventListener("input", () => { clearTimeout(st); st = setTimeout(runSearch, 80); });
+    $("[data-ballot-clear-search]").addEventListener("click", () => { search.value = ""; runSearch(); search.focus(); });
+
+    // review dialog
+    const list = $("[data-review-list]");
+    const views = $$(".ballot-review__view", review);
+    let reviewLast = null;
+    const setView = (v) => views.forEach((el) => (el.hidden = el.dataset.view !== v));
+    const renderReview = () => {
+      const n = Object.keys(picks).length;
+      $("[data-review-summary]").textContent = n === total ? "Every category has a pick. Looks great!" : `${n} of ${total} categories voted. Unvoted categories are skipped — tap one to vote.`;
+      list.innerHTML = cats.map((c) => {
+        const name = c.querySelector(".ballot-cat__name").textContent;
+        const pick = picks[c.dataset.cat];
+        const img = pick ? $$(`input[name="${CSS.escape(c.dataset.cat)}"]`, form).find((i) => i.value === pick)?.closest(".nominee").querySelector("img")?.src : "";
+        return `<li class="${pick ? "is-done" : ""}"><a href="#cat-${c.dataset.cat}" data-review-jump>
+          ${img ? `<img src="${img}" alt="">` : `<span class="review-list__empty">?</span>`}
+          <span><small>${name}</small><strong>${pick ? pick.replace(/[<>&]/g, "") : "Not voted yet"}</strong></span></a></li>`;
+      }).join("");
+    };
+    const openReview = () => {
+      reviewLast = document.activeElement;
+      renderReview(); setView("review");
+      review.hidden = false; lockScroll(true);
+      requestAnimationFrame(() => review.classList.add("is-open"));
+      $(".ballot-review__close", review).focus();
+    };
+    const closeReview = () => {
+      review.classList.remove("is-open"); lockScroll(false);
+      setTimeout(() => (review.hidden = true), 250);
+      reviewLast && reviewLast.focus && reviewLast.focus({ preventScroll: true });
+    };
+    $$("[data-ballot-review]").forEach((b) => b.addEventListener("click", openReview));
+    $$("[data-review-close]", review).forEach((b) => b.addEventListener("click", closeReview));
+    review.addEventListener("click", (e) => { if (e.target === review) closeReview(); });
+    review.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReview(); else trap(review, e); });
+    list.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-review-jump]");
+      if (!a) return;
+      e.preventDefault();
+      closeReview();
+      const target = $(a.getAttribute("href"));
+      setTimeout(() => { target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); $("input", target).focus({ preventScroll: true }); }, 260);
+    });
+    $("[data-ballot-submit]").addEventListener("click", () => {
+      const n = Object.keys(picks).length;
+      if (!n) { toast("Pick at least one nominee first"); return; }
+      try { localStorage.setItem(KEY + "-submitted", new Date().toISOString()); } catch { /* ignore */ }
+      $("[data-done-summary]").textContent = `You voted in ${n} of ${total} categories for the 18th Annual Edison Awards.`;
+      setView("done");
+      $(".done-badge", review).classList.remove("burst"); void review.offsetWidth; $(".done-badge", review).classList.add("burst");
+      $("[data-view='done'] .btn--gold", review).focus();
+    });
+    $("[data-ballot-reset]").addEventListener("click", () => {
+      if (!confirm("Clear all your picks?")) return;
+      picks = {}; save();
+      $$("input[type=radio]", form).forEach((i) => (i.checked = false));
+      update(); renderReview();
+      toast("Ballot cleared");
+    });
+  }
+
+
+  /* ---------- Copy-to-clipboard buttons (email etc.) ---------- */
+  const fallbackCopy = (text) => {
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.parentNode.removeChild(ta);
+    return ok;
+  };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const text = b.dataset.copy;
+    try { await navigator.clipboard.writeText(text); toast(`Copied ${text}`); }
+    catch { toast(fallbackCopy(text) ? `Copied ${text}` : text); }
+  });
+
+  /* ---------- Contact form (preview: validated and kept locally, never sent) ---------- */
+  const cf = $("#contactForm");
+  if (cf) {
+    const done = $(".contact-done");
+    const msg = $("#cf-msg"), count = $(".field__count", cf);
+    const MESSAGES = {
+      valueMissing: "This field is required.",
+      typeMismatch: "Please enter a valid email address.",
+      tooShort: (el) => `Please enter at least ${el.minLength} characters.`,
+      patternMismatch: "Please enter a valid phone number.",
+    };
+    const check = (el) => {
+      const err = el.closest(".field").querySelector(".field__error");
+      let text = "";
+      if (!el.validity.valid) {
+        const key = Object.keys(MESSAGES).find((k) => el.validity[k]);
+        text = key ? (typeof MESSAGES[key] === "function" ? MESSAGES[key](el) : MESSAGES[key]) : el.validationMessage;
+      }
+      err.textContent = text;
+      if (!err.id) err.id = `${el.id}-err`;
+      el.setAttribute("aria-invalid", String(!!text));
+      if (text) el.setAttribute("aria-describedby", err.id); else el.removeAttribute("aria-describedby");
+      return !text;
+    };
+    const fields = $$("input, select, textarea", cf);
+    fields.forEach((el) => {
+      el.addEventListener("blur", () => { if (el.value || el.dataset.touched) check(el); el.dataset.touched = "1"; });
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") check(el); });
+    });
+    msg.addEventListener("input", () => (count.textContent = `${msg.value.length} / ${msg.maxLength}`));
+    cf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const data = Object.fromEntries(new FormData(cf));
+      try {
+        const box = JSON.parse(localStorage.getItem("ea-contact") || "[]");
+        box.push({ ...data, at: new Date().toISOString() });
+        localStorage.setItem("ea-contact", JSON.stringify(box));
+      } catch { /* storage unavailable */ }
+      $("[data-contact-done]").textContent = `Thanks, ${data.name.split(" ")[0]}! Your message about “${data.topic}” has been recorded.`;
+      cf.hidden = true;
+      done.hidden = false;
+      $(".done-badge", done).classList.add("burst");
+      done.focus();
+    });
+    $("[data-contact-again]").addEventListener("click", () => {
+      cf.reset();
+      count.textContent = `0 / ${msg.maxLength}`;
+      fields.forEach((el) => { el.removeAttribute("aria-invalid"); delete el.dataset.touched; el.closest(".field").querySelector(".field__error").textContent = ""; });
+      done.hidden = true;
+      cf.hidden = false;
+      $("#cf-name").focus();
+    });
+  }
 
   // Prefetch the search index when the browser is idle
   (window.requestIdleCallback || ((f) => setTimeout(f, 2000)))(() => loadIndex());

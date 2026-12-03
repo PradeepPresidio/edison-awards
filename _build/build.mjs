@@ -61,8 +61,8 @@ const write = (rel, html) => {
   fs.writeFileSync(f, rel.endsWith(".html") ? sizeImages(rel, html) : html);
 };
 
-const VOTE_URL = "https://edisonawards.in/voting/";
-const SITE = "https://edisonawards.in";
+const EMAIL = "edisonawards.in@gmail.com"; // shown as text with a copy button — never linked
+const SITE = (process.env.SITE_URL || "https://pradeeppresidio.github.io/edison-awards").replace(/\/$/, "");
 // Hosting options: BASE_PATH = URL path the site is served from (e.g. "/edison-awards/" on GitHub Pages);
 // NOINDEX=1 keeps a preview deployment out of search engines.
 const BASE_PATH = process.env.BASE_PATH || "/";
@@ -101,6 +101,15 @@ for (const v of data.videos) {
 }
 
 const P = data.pages;
+const ballot = (data.ballot || []).map((c) => ({
+  ...c,
+  id: slugify(c.category.replace(/['’]/g, "")),
+  nominees: c.nominees.map((n) => {
+    const [who, ...work] = n.name.split(/\s+[-–]\s+/);
+    return { ...n, who: who.trim(), work: work.join(" – ").trim() };
+  }),
+}));
+const nomineeTotal = ballot.reduce((t, c) => t + c.nominees.length, 0);
 
 /* ------------------------------------------------------------------ icons */
 const I = {
@@ -130,6 +139,7 @@ const I = {
   heart: '<svg viewBox="0 0 24 24" class="i-stroke"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>',
   eye: '<svg viewBox="0 0 24 24" class="i-stroke"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   share: '<svg viewBox="0 0 24 24" class="i-stroke"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" class="i-stroke"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   ext: '<svg viewBox="0 0 24 24" class="i-stroke"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
 };
 
@@ -201,7 +211,7 @@ function navHtml(p, active, current) {
   <aside class="topbar" aria-label="Quick contact">
     <div class="container topbar__inner">
       <a href="tel:+914442611500" class="topbar__item">${I.phone}<span>+91 44 42611500</span></a>
-      <a href="mailto:edisonawards.in@gmail.com" class="topbar__item topbar__item--mail" aria-label="Email edisonawards.in@gmail.com">${I.mail}<span>edisonawards.in@gmail.com</span></a>
+      <button type="button" class="topbar__item topbar__item--mail" data-copy="${EMAIL}" aria-label="Copy email address ${EMAIL}">${I.mail}<span>${EMAIL}</span></button>
       <span class="topbar__tag">Celebrating Tamil Cinema since 2008</span>
     </div>
   </aside>
@@ -210,7 +220,7 @@ function navHtml(p, active, current) {
       <a href="${p}index.html" class="nav__brand" aria-label="Edison Awards home"><img src="${p}assets/img/logo-transparent.png" alt="Edison Awards" fetchpriority="high" /></a>
       <nav class="nav__menu" id="navLinks" aria-label="Primary">
         <ul class="nav__list">${items}</ul>
-        <a href="${VOTE_URL}" target="_blank" rel="noopener" class="btn btn--gold btn--sm nav__cta magnetic">Vote Now</a>
+        <a href="${p}voting.html" class="btn btn--gold btn--sm nav__cta magnetic"${cur("voting.html")}>Vote Now</a>
       </nav>
       <div class="nav__tools">
         <button class="search-trigger" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K">
@@ -229,7 +239,7 @@ function footerHtml(p) {
       <div class="footer__brand">
         <img src="${p}assets/img/logo-transparent.png" alt="Edison Awards" />
         <p>The grandiloquent epitome of all awards — celebrating the genius of entertainment and vision since 2008.</p>
-        <a href="${VOTE_URL}" target="_blank" rel="noopener" class="btn btn--gold btn--sm">Vote Now ${I.arrow}</a>
+        <a href="${p}voting.html" class="btn btn--gold btn--sm">Vote Now ${I.arrow}</a>
       </div>
       <div>
         <h2 class="footer__title">Edison Awards</h2>
@@ -239,6 +249,7 @@ function footerHtml(p) {
           <li><a href="${p}pompous-occasion.html">Pompous Occasion</a></li>
           <li><a href="${p}spangled-activities.html">Spangled Activities</a></li>
           <li><a href="${p}17th-edison-awards.html">17th Edison Awards</a></li>
+          <li><a href="${p}voting.html">Vote — 18th Awards</a></li>
         </ul>
       </div>
       <div>
@@ -256,7 +267,7 @@ function footerHtml(p) {
         <ul class="footer__contact">
           <li>${I.pin}<span>315 K, Ten Square Mall, 64, Jawaharlal Nehru Road, Koyembedu, Chennai – 600 107, India</span></li>
           <li>${I.phone}<a href="tel:+914442611500">+91 44 42611500</a></li>
-          <li>${I.mail}<a href="mailto:edisonawards.in@gmail.com">edisonawards.in@gmail.com</a></li>
+          <li>${I.mail}<button type="button" class="copy-inline" data-copy="${EMAIL}" aria-label="Copy email address ${EMAIL}">${EMAIL}</button></li>
         </ul>
       </div>
     </div>
@@ -395,7 +406,7 @@ function ctaBand(p, heading = `The 18th Edison Awards <span class="gold-text shi
         <h2>${heading}</h2>
         <p>Help choose this year's honourees. Every vote lights up a star.</p>
         <div class="cta__actions">
-          <a href="${VOTE_URL}" target="_blank" rel="noopener" class="btn btn--gold btn--lg magnetic"><span>Vote Now</span>${I.arrow}</a>
+          <a href="${p}voting.html" class="btn btn--gold btn--lg magnetic"><span>Vote Now</span>${I.arrow}</a>
           <a href="${p}contact.html" class="btn btn--ghost btn--lg magnetic"><span>Get in touch</span></a>
         </div>
       </div>
@@ -472,7 +483,7 @@ const pages = [];
           <h1 class="hero__title split">The Grandiloquent <span class="gold-text shimmer">Epitome</span> of All <span class="gold-text shimmer">Awards</span></h1>
           <p class="hero__lead reveal" data-delay="600">Honouring the icon father of cinema — Thomas Alva Edison — the Edison Awards strides with an eternal praise for the genius of entertainment and vision.</p>
           <div class="hero__actions reveal" data-delay="800">
-            <a href="${VOTE_URL}" target="_blank" rel="noopener" class="btn btn--gold magnetic"><span>Cast Your Vote</span>${I.arrow}</a>
+            <a href="${p}voting.html" class="btn btn--gold magnetic"><span>Cast Your Vote</span>${I.arrow}</a>
             <a href="video-gallery.html" class="btn btn--ghost magnetic"><span class="btn__play">${I.play}</span><span>Watch Highlights</span></a>
           </div>
         </div>
@@ -498,6 +509,21 @@ const pages = [];
         <div class="stat reveal" data-delay="120"><div class="stat__num"><span class="counter" data-target="${events.length}">0</span></div><div class="stat__label">Ceremonies &amp; galas since 2008</div></div>
         <div class="stat reveal" data-delay="240"><div class="stat__num"><span class="counter" data-target="${photoTotal}">0</span><sup>+</sup></div><div class="stat__label">Photos in our archive</div></div>
         <div class="stat reveal" data-delay="360"><div class="stat__num"><span class="counter" data-target="9">0</span></div><div class="stat__label">Countries reached by telecast</div></div>
+      </div>
+    </section>
+
+    <section class="section section--tight vote-teaser">
+      <div class="container vote-teaser__grid glass">
+        <div class="vote-teaser__poster reveal-left tilt" data-tilt-max="8">
+          <img src="assets/media/pages/18-edison-awards.jpg" alt="18th Annual Edison Awards — nominees revealed" loading="lazy" />
+        </div>
+        <div class="vote-teaser__text">
+          <p class="kicker reveal">18th Annual Edison Awards</p>
+          <h2 class="section-title reveal">The nominees are <span class="gold-text">revealed</span></h2>
+          <p class="reveal">${ballot.length} categories, ${nomineeTotal} nominees — from People's Hero of the Year to Best Debut Director. Your vote decides who takes home the golden Edison.</p>
+          <ul class="vote-teaser__cats reveal">${ballot.slice(0, 8).map((c) => `<li><a href="voting.html#cat-${c.id}">${esc(c.category)}</a></li>`).join("")}<li><a href="voting.html">+${ballot.length - 8} more</a></li></ul>
+          <div class="btn-row reveal"><a href="voting.html" class="btn btn--gold magnetic"><span>Vote now</span>${I.arrow}</a></div>
+        </div>
       </div>
     </section>
 
@@ -781,7 +807,7 @@ events.forEach((e, idx) => {
               <div><dt>Edition</dt><dd>${e.editionLabel}</dd></div>
               <div><dt>Photos</dt><dd>${e.photos.length || "—"}</dd></div>
             </dl>
-            <a href="${VOTE_URL}" target="_blank" rel="noopener" class="btn btn--gold btn--block magnetic"><span>Vote for 2026</span>${I.arrow}</a>
+            <a href="${p}voting.html" class="btn btn--gold btn--block magnetic"><span>Vote for the 18th Awards</span>${I.arrow}</a>
           </div>
         </aside>
       </div>
@@ -846,6 +872,10 @@ events.forEach((e, idx) => {
         <article class="article prose reveal">${html}</article>
         <aside class="article-aside"><div class="sticky">
           <div class="aside-logo tilt" data-tilt-max="8"><img src="assets/media/pages/17th-edison-logo.png" alt="17th Edison Awards logo" /></div>
+          <a class="aside-cover" href="assets/media/pages/17th-voting-closed.jpg" data-lightbox="poster17" data-caption="17th Annual Edison Awards — polls closed, verdict on 17 May 2025 at Spice Arena, Penang">
+            <img src="assets/media/pages/17th-voting-closed.jpg" alt="17th Edison Awards poster: polls are now closed, verdict on 17 May 2025, Spice Arena, Penang, Malaysia" loading="lazy" />
+            <span class="g-item__zoom" aria-hidden="true">${I.plus}</span>
+          </a>
           <a href="${latest.url}" class="announce">
             <img src="${thumb(latest.cover)}" alt="" />
             <span><small>How it went</small><strong>Read the 17th Edison Awards report</strong></span>${I.arrow}
@@ -1033,23 +1063,151 @@ events.forEach((e, idx) => {
   pages.push(["video-gallery.html", layout({ file: "video-gallery.html",  title: "Video Gallery — Edison Awards", desc: "Watch speeches, performances and unforgettable moments from the Edison Awards stage.", active: "gallery", body })]);
 }
 
-/* ---------- CONTACT ---------- */
+/* ---------- CONTACT (self-contained form; nothing is sent anywhere) ---------- */
 {
   const p = "";
   const body = `
     ${pageHero({ p, kicker: "Contact Us", title: `Let's make the next night <span class="gold-text shimmer">unforgettable</span>`, sub: "Sponsorships, partnerships, media and participation enquiries — we'd love to hear from you.", crumbs: [{ label: "About" }, { label: "Contact Us" }], compact: true })}
     <section class="section section--tight">
-      <div class="container contact-grid">
-        <a href="tel:+914442611500" class="contact-card tilt reveal" data-tilt-max="8"><span class="card__icon">${I.phone}</span><small>Call us</small><strong>+91 44 42611500</strong></a>
-        <a href="mailto:edisonawards.in@gmail.com" class="contact-card tilt reveal" data-delay="100" data-tilt-max="8"><span class="card__icon">${I.mail}</span><small>Email us</small><strong>edisonawards.in@gmail.com</strong></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Ten+Square+Mall+Koyembedu+Chennai" target="_blank" rel="noopener" class="contact-card tilt reveal" data-delay="200" data-tilt-max="8"><span class="card__icon">${I.pin}</span><small>Visit us</small><strong>315 K, Ten Square Mall, 64, Jawaharlal Nehru Road, Koyembedu, Chennai – 600 107</strong></a>
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <a href="tel:+914442611500" class="contact-card tilt reveal" data-tilt-max="8"><span class="card__icon">${I.phone}</span><small>Call us</small><strong>+91 44 42611500</strong></a>
+          <div class="contact-card reveal" data-delay="100"><span class="card__icon">${I.mail}</span><small>Email us</small><strong>${EMAIL}</strong>
+            <button type="button" class="copy-btn" data-copy="${EMAIL}">${I.copy}<span>Copy address</span></button></div>
+          <div class="contact-card reveal" data-delay="200"><span class="card__icon">${I.pin}</span><small>Visit us</small><strong>315 K, Ten Square Mall, 64, Jawaharlal Nehru Road, Koyembedu, Chennai – 600 107, India</strong>
+            <a class="copy-btn" href="https://www.google.com/maps/search/?api=1&query=Ten+Square+Mall+Koyembedu+Chennai" target="_blank" rel="noopener">${I.pin}<span>Open in Maps</span></a></div>
+        </div>
+        <div class="contact-form-wrap glass reveal" data-delay="150">
+          <form class="contact-form" id="contactForm" novalidate>
+            <h2 class="contact-form__title">Send us a message</h2>
+            <p class="muted contact-form__lead">We usually reply within two working days.</p>
+            <div class="field-row">
+              <div class="field"><label for="cf-name">Full name</label><input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" /><span class="field__error" aria-live="polite"></span></div>
+              <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required /><span class="field__error" aria-live="polite"></span></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="cf-phone">Phone <span class="opt">(optional)</span></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+()\\-\\s]{7,}" /><span class="field__error" aria-live="polite"></span></div>
+              <div class="field"><label for="cf-topic">Topic</label>
+                <select id="cf-topic" name="topic" required>
+                  <option value="">Choose a topic…</option>
+                  <option>Sponsorship &amp; partnerships</option>
+                  <option>Media &amp; press</option>
+                  <option>Tickets &amp; attendance</option>
+                  <option>Nominations &amp; voting</option>
+                  <option>Something else</option>
+                </select><span class="field__error" aria-live="polite"></span></div>
+            </div>
+            <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="5" required minlength="10" maxlength="1500"></textarea><span class="field__count" aria-hidden="true">0 / 1500</span><span class="field__error" aria-live="polite"></span></div>
+            <button type="submit" class="btn btn--gold btn--block magnetic"><span>Send message</span>${I.arrow}</button>
+            <p class="ballot-note form-note">${I.shield}<span>Preview mode: messages are kept in this browser only and are not sent anywhere.</span></p>
+          </form>
+          <div class="contact-done" hidden tabindex="-1">
+            <div class="done-badge" aria-hidden="true">${I.star}</div>
+            <h2 class="section-title">Message received</h2>
+            <p class="muted" data-contact-done></p>
+            <button type="button" class="btn btn--ghost" data-contact-again>Send another message</button>
+          </div>
+        </div>
       </div>
       <div class="container map-wrap reveal">
         <iframe title="Map — Ten Square Mall, Koyembedu, Chennai" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ten+Square+Mall,+Koyembedu,+Chennai&output=embed"></iframe>
       </div>
     </section>
     ${ctaBand(p)}`;
-  pages.push(["contact.html", layout({ file: "contact.html",  title: "Contact Us — Edison Awards", desc: "Contact the Edison Awards team in Koyembedu, Chennai.", active: "about", body })]);
+  pages.push(["contact.html", layout({ file: "contact.html", title: "Contact Us — Edison Awards", desc: "Contact the Edison Awards team in Koyembedu, Chennai.", active: "about", body })]);
+}
+
+/* ---------- VOTING (18th Edison Awards ballot — demo, stored locally) ---------- */
+{
+  const p = "";
+  const body = `
+    ${pageHero({ p, kicker: "18th Annual Edison Awards · Nominees Revealed", title: `Cast your vote for <span class="gold-text shimmer">Tamil cinema's finest</span>`, sub: `${ballot.length} categories · ${nomineeTotal} nominees. Choose one favourite in each category, review your ballot, and submit.`, crumbs: [{ label: "Vote Now" }], bg: "assets/media/pages/18-edison-awards.jpg", extra: `
+      <div class="vote-hero reveal" data-delay="600">
+        <div class="vote-meter" role="group" aria-label="Ballot progress">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="vote-meter__arc" data-ballot-arc/></svg>
+          <div class="vote-meter__text"><strong data-ballot-count>0</strong><span>of ${ballot.length} voted</span></div>
+        </div>
+        <div class="btn-row">
+          <a href="#ballot" class="btn btn--gold magnetic"><span>Start voting</span>${I.arrow}</a>
+          <button type="button" class="btn btn--ghost magnetic" data-ballot-review><span>Review ballot</span></button>
+        </div>
+      </div>` })}
+    <section class="section section--tight ballot-wrap" id="ballot" data-ballot data-total="${ballot.length}">
+      <div class="container ballot-grid">
+        <aside class="ballot-nav" aria-label="Categories">
+          <div class="ballot-nav__inner">
+            <p class="ballot-nav__title">Categories</p>
+            <ol>
+              ${ballot.map((c) => `<li><a href="#cat-${c.id}" data-cat-link="${c.id}"><span class="ballot-nav__tick" aria-hidden="true"></span><span>${esc(c.category)}</span></a></li>`).join("")}
+            </ol>
+          </div>
+        </aside>
+        <div class="ballot-main">
+          <div class="ballot-tools">
+            <label class="search">${I.search}<input type="search" placeholder="Find a nominee or film…" data-ballot-search aria-label="Find a nominee or film" /></label>
+            <div class="poster-card">
+              <img src="assets/media/pages/18-edison-awards.jpg" alt="18th Annual Edison Awards — nominees revealed, vote here" loading="lazy" />
+            </div>
+          </div>
+          <p class="ballot-note">${I.shield}<span>This is a preview ballot: your choices are saved only in this browser and are not sent anywhere.</span></p>
+          <form id="ballotForm" class="ballot-form" onsubmit="return false">
+            ${ballot.map((c, ci) => `
+            <fieldset class="ballot-cat" id="cat-${c.id}" data-cat="${c.id}">
+              <legend class="ballot-cat__head">
+                <span class="ballot-cat__num">${String(ci + 1).padStart(2, "0")}</span>
+                <span class="ballot-cat__name">${esc(c.category)}</span>
+                <span class="ballot-cat__meta">${c.nominees.length} nominees</span>
+              </legend>
+              <div class="nominees">
+                ${c.nominees.map((n, ni) => `
+                <label class="nominee" data-search-text="${esc((n.who + " " + n.work + " " + c.category).toLowerCase())}">
+                  <input type="radio" name="${c.id}" value="${esc(n.name)}" />
+                  <span class="nominee__img">${n.img ? `<img src="${n.img}" alt="" loading="lazy" />` : ""}<span class="nominee__check" aria-hidden="true"><svg viewBox="0 0 24 24" class="i-stroke"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+                  <span class="nominee__body"><strong>${esc(n.who)}</strong>${n.work ? `<small>${esc(n.work)}</small>` : ""}</span>
+                </label>`).join("")}
+              </div>
+            </fieldset>`).join("")}
+          </form>
+          <p class="empty-state" data-ballot-empty hidden>No nominees match. <button type="button" data-ballot-clear-search>Clear search</button></p>
+        </div>
+      </div>
+    </section>
+    <div class="ballot-bar" data-ballot-bar>
+      <div class="container ballot-bar__inner">
+        <div class="ballot-bar__progress">
+          <span><strong data-ballot-count>0</strong> / ${ballot.length} categories voted</span>
+          <span class="ballot-bar__track"><span data-ballot-fill></span></span>
+        </div>
+        <button type="button" class="btn btn--gold btn--sm" data-ballot-review>Review &amp; submit ${I.arrow}</button>
+      </div>
+    </div>
+    <div class="vmodal ballot-review" id="ballotReview" role="dialog" aria-modal="true" aria-labelledby="reviewTitle" hidden>
+      <div class="ballot-review__panel">
+        <button class="icon-btn ballot-review__close" data-review-close aria-label="Close review">×</button>
+        <div class="ballot-review__view" data-view="review">
+          <p class="kicker">Your ballot</p>
+          <h2 id="reviewTitle" class="section-title">Review your picks</h2>
+          <p class="muted" data-review-summary></p>
+          <ol class="review-list" data-review-list></ol>
+          <div class="btn-row">
+            <button type="button" class="btn btn--gold" data-ballot-submit>Submit ballot ${I.arrow}</button>
+            <button type="button" class="btn btn--ghost" data-review-close>Keep voting</button>
+            <button type="button" class="link-arrow ballot-reset" data-ballot-reset>Clear all picks</button>
+          </div>
+        </div>
+        <div class="ballot-review__view" data-view="done" hidden>
+          <div class="done-badge" aria-hidden="true">${I.star}</div>
+          <h2 class="section-title">Thank you for voting!</h2>
+          <p class="muted" data-done-summary></p>
+          <p class="ballot-note">${I.shield}<span>Preview mode: your ballot was saved in this browser only. You can change your picks at any time.</span></p>
+          <div class="btn-row center">
+            <button type="button" class="btn btn--gold" data-review-close>Done</button>
+            <a href="pompous-occasion.html" class="btn btn--ghost">Explore past editions</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  pages.push(["voting.html", layout({ file: "voting.html", title: "Vote Now — 18th Edison Awards", desc: `Vote for the 18th Annual Edison Awards: ${ballot.length} categories and ${nomineeTotal} nominees across Tamil cinema.`, active: "vote", body, image: "assets/media/pages/18-edison-awards.jpg" })]);
 }
 
 /* ---------- 404 ---------- */
@@ -1076,6 +1234,7 @@ const searchIndex = [
   })),
   ...events.map((e) => ({ t: e.title, u: e.url, k: e.editionLabel, d: e.excerpt.slice(0, 110), x: e.paragraphs.map(strip).join(" ").slice(0, 3000), y: e.year, img: thumb(e.cover) })),
   ...videos.map((v) => ({ t: v.title, u: "video-gallery.html", k: "Video", v: v.code, img: thumb(v.thumb) })),
+  ...ballot.flatMap((c) => c.nominees.map((n) => ({ t: n.who, u: `voting.html#cat-${c.id}`, k: "Nominee", d: `${c.category}${n.work ? " · " + n.work : ""}`, img: n.img }))),
 ];
 
 /* ------------------------------------------------------------------ write */
