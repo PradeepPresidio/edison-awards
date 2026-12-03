@@ -38,7 +38,8 @@ node _build/build.mjs
 | `pages/publicity-promotions.php`, `press-releases.php`, `bus-back-panels.php`, `perol-stations.php`, `hoardings.php` | same names `.html` (`perol` → `petrol-stations.html`) |
 | `pages/photo-gallery.php` | `photo-gallery.html` |
 | `pages/video-gallery.php` | `video-gallery.html` |
-| — | `contact.html`, `404.html` (new) |
+| `voting/` (index.php?page1=1..3) | `voting.html` — full 18th-edition ballot (30 categories, 194 nominees), saved in the browser only |
+| — | `contact.html` (now with a contact form kept in-browser), `404.html` (new) |
 
 ## Engineering notes
 - **Progressive enhancement** — an inline script adds `html.js`; every hidden-until-animated state is scoped to `.js`, so the site is fully readable without JavaScript.
@@ -57,3 +58,9 @@ git add -A && git commit -m "Update site" && git push       # Pages redeploys in
 ```
 When moving to the real domain, build with plain `node _build/build.mjs` (indexable, base `/`)
 and add the domain under the repo's Settings → Pages → Custom domain.
+
+## Self-contained by design
+This is a mock of the site: **nothing links to, loads from, or submits to edisonawards.in.**
+Voting and the contact form are validated and stored in the visitor's browser (`localStorage`) only.
+The email address is shown as text with a Copy button (no `mailto:` link). External links go only to
+partner sites named in the original content (mytamilmovie.com, pinkads.in), Google Maps and YouTube.
