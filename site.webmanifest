@@ -1,0 +1,15 @@
+{
+  "name": "Edison Awards",
+  "short_name": "Edison",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07060a",
+  "theme_color": "#07060a",
+  "icons": [
+    {
+      "src": "assets/img/logo-transparent.png",
+      "sizes": "705x512",
+      "type": "image/png"
+    }
+  ]
+}
