@@ -1298,3 +1298,27 @@ button.topbar__item { color: inherit; font-size: inherit; }
 kbd { color: #d6cec3; border-color: rgba(255,255,255,.22); }
 /* The horizontally scrolling chip bar must not size the single-column grid */
 @media (max-width: 1080px) { .ballot-grid { grid-template-columns: minmax(0, 1fr); } .ballot-nav, .ballot-main { min-width: 0; } }
+
+/* ---------- Timeline on phones: vertical, compact, expandable ---------- */
+.timeline__more { display: none; }
+@media (max-width: 640px) {
+  .editions__controls .round-btn { display: none; }
+  .timeline__line { display: none; }
+  .timeline__track {
+    flex-direction: column; gap: 12px; overflow: visible; scroll-snap-type: none; cursor: auto;
+    width: calc(100% - 32px); margin: 0 auto; padding: 0 0 0 30px; position: relative;
+  }
+  .timeline__track::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--gold-2), rgba(247,201,72,.08)); }
+  .tl-item { flex: none; padding-top: 0; }
+  .tl-item::before { top: 50%; left: -30px; width: 12px; height: 12px; margin-top: -6px; box-shadow: 0 0 0 5px rgba(247,201,72,.1); }
+  .tl-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; border-radius: 14px; }
+  .tl-card:hover { transform: none; }
+  .tl-card__img { aspect-ratio: 1; height: 100%; }
+  .tl-card__body { padding: 12px 14px; }
+  .tl-card__year { font-size: 1.45rem; }
+  .tl-card__title { font-size: .95rem; line-height: 1.3; margin-top: 4px; }
+  .tl-card__tag { margin-top: 6px; font-size: .66rem; }
+  .timeline__more { display: flex; justify-content: center; margin-top: 22px; }
+  .timeline__more .btn { width: 100%; justify-content: center; }
+  .js .timeline:not(.is-expanded) .tl-item:nth-child(n+7) { display: none; }
+}

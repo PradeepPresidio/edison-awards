@@ -589,7 +589,8 @@ const pages = [];
       </div>
       <div class="timeline">
         <div class="timeline__line" aria-hidden="true"><span class="timeline__fill"></span></div>
-        <ol class="timeline__track">${timeline}</ol>
+        <ol class="timeline__track" id="tlTrack">${timeline}</ol>
+        <div class="timeline__more container"><button type="button" class="btn btn--ghost" data-tl-more aria-controls="tlTrack" aria-expanded="false">Show all ${events.filter((e) => e.type !== "nominees").length} editions</button></div>
       </div>
     </section>
 

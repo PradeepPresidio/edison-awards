@@ -327,6 +327,19 @@
     });
     window.addEventListener("pointerup", () => { down = false; track.classList.remove("is-dragging"); });
     track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    /* Phones: vertical list, first six editions, "Show all" toggle */
+    const more = $("[data-tl-more]", tl);
+    if (more) {
+      const label = more.textContent;
+      more.addEventListener("click", () => {
+        const open = !tl.classList.contains("is-expanded");
+        tl.classList.toggle("is-expanded", open);
+        more.setAttribute("aria-expanded", String(open));
+        more.textContent = open ? "Show fewer editions" : label;
+        if (!open) section.scrollIntoView({ block: "start" });
+        else track.children[6]?.querySelector("a")?.focus({ preventScroll: true });
+      });
+    }
   });
 
   /* ---------- Filters, year chips & search ---------- */
